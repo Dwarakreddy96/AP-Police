@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>AP Police Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&family=Baloo+2:wght@600;700;800&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --saffron:#FF6200;--gold:#FFB300;--gold2:#FFCA28;
+  --navy:#0D1B3E;--navy2:#1A3066;
+  --green:#1B8C3E;--sky:#0288D1;--red:#D32F2F;
+  --purple:#6D28D9;--teal:#00838F;--pink:#C2185B;--orange:#E65100;
+  --bg:#F2F4FA;--t1:#0D1B3E;--t2:#4A5568;--t3:#9AA5B4;--border:#E2E8F0;
+}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--t1);min-height:100vh;overflow-x:hidden;overflow-y:auto}
+
+#app{width:100%;max-width:480px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative}
+
+.screen{display:none;min-height:100vh;padding-bottom:84px}
+.screen.active{display:block}
+
+.sb{overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;width:100%}
+.sb::-webkit-scrollbar{display:none}
+
+/* BOTTOM NAV */
+.bnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;height:72px;background:#fff;border-top:2px solid var(--border);display:flex;align-items:center;justify-content:space-around;padding:0 8px 8px;z-index:9999;box-shadow:0 -4px 20px rgba(0,0,0,0.08)}
+.bn{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 16px;border-radius:14px;cursor:pointer;min-width:64px;transition:background .2s}
+.bn.active{background:rgba(255,98,0,0.10)}
+.bn-ic{font-size:24px;line-height:1}
+.bn-lb{font-size:11px;font-weight:800;color:var(--t3)}
+.bn.active .bn-lb{color:var(--saffron)}
+
+/* CHIPS */
+.chip{display:inline-flex;align-items:center;gap:4px;border-radius:8px;padding:4px 10px;font-size:11px;font-weight:800}
+.c-sf{background:rgba(255,98,0,0.12);color:var(--saffron)}
+.c-gn{background:rgba(27,140,62,0.12);color:var(--green)}
+.c-sk{background:rgba(2,136,209,0.12);color:var(--sky)}
+.c-gd{background:rgba(255,179,0,0.18);color:#8B6200}
+.c-rd{background:rgba(211,47,47,0.10);color:var(--red)}
+.c-pu{background:rgba(109,40,217,0.10);color:var(--purple)}
+.c-nv{background:var(--navy);color:var(--gold2)}
+
+/* COMMON */
+.sec-hdr{display:flex;align-items:center;justify-content:space-between;padding:0 18px;margin:18px 0 12px}
+.sec-title{font-size:17px;font-weight:900;color:var(--t1)}
+.sec-link{font-size:13px;font-weight:800;color:var(--saffron);cursor:pointer}
+.back-row{display:flex;align-items:center;gap:10px;cursor:pointer;margin-bottom:14px}
+.back-btn{width:40px;height:40px;background:rgba(255,255,255,0.20);border:none;border-radius:12px;color:#fff;font-size:20px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+.back-lbl{font-size:13px;font-weight:700;color:rgba(255,255,255,0.75)}
+.btn-p{width:100%;background:linear-gradient(135deg,var(--saffron),var(--gold));border:none;border-radius:16px;padding:16px;font-family:'Nunito',sans-serif;font-size:15px;font-weight:900;color:#fff;cursor:pointer;box-shadow:0 6px 20px rgba(255,98,0,0.35)}
+.btn-o{width:100%;background:#fff;border:2.5px solid var(--saffron);border-radius:16px;padding:14px;font-family:'Nunito',sans-serif;font-size:15px;font-weight:900;color:var(--saffron);cursor:pointer}
+
+/* ═══ HOME ═══ */
+.home-hero{background:linear-gradient(150deg,var(--navy) 0%,var(--navy2) 55%,#1E3A8A 100%);padding:52px 18px 28px;position:relative;overflow:hidden}
+.home-hero::before{content:'';position:absolute;top:-80px;right:-60px;width:240px;height:240px;border-radius:50%;background:rgba(255,98,0,0.13)}
+.home-hero::after{content:'';position:absolute;bottom:-40px;left:10%;width:160px;height:160px;border-radius:50%;background:rgba(255,179,0,0.10)}
+.home-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;position:relative;z-index:1}
+.h-hi{font-size:13px;color:rgba(255,255,255,0.60);font-weight:700;margin-bottom:3px}
+.h-name{font-family:'Baloo 2',sans-serif;font-size:22px;font-weight:800;color:#fff}
+.h-av{width:50px;height:50px;border-radius:16px;background:linear-gradient(135deg,var(--saffron),var(--gold));display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 4px 16px rgba(255,98,0,0.45)}
+.cd-pill{background:rgba(255,255,255,0.10);border:1px solid rgba(255,255,255,0.18);border-radius:16px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}
+.cd-lbl{font-size:10px;font-weight:800;color:rgba(255,255,255,0.50);letter-spacing:1.2px;text-transform:uppercase;margin-bottom:4px}
+.cd-name{font-size:15px;font-weight:800;color:#fff}
+.cd-boxes{display:flex;align-items:center;gap:5px}
+.cdb{background:rgba(255,179,0,0.22);border-radius:10px;padding:7px 10px;text-align:center;min-width:44px}
+.cdb-n{font-family:'Rajdhani',sans-serif;font-size:20px;font-weight:700;color:var(--gold2);line-height:1;display:block}
+.cdb-l{font-size:8px;font-weight:800;color:rgba(255,255,255,0.50);letter-spacing:1px;display:block;margin-top:1px}
+.csep{font-size:16px;font-weight:700;color:rgba(255,255,255,0.40);margin-bottom:10px}
+
+.ready-card{margin:16px 18px 0;background:#fff;border-radius:20px;padding:18px 16px;display:flex;align-items:center;gap:16px;box-shadow:0 4px 20px rgba(0,0,0,0.08)}
+.rw{position:relative;width:80px;height:80px;flex-shrink:0}
+.r-svg{width:80px;height:80px;transform:rotate(-90deg)}
+.r-bg{fill:none;stroke:#EEF2FF;stroke-width:8}
+.r-fill{fill:none;stroke:url(#rg);stroke-width:8;stroke-linecap:round;stroke-dasharray:214;stroke-dashoffset:64}
+.r-lbl{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.r-pct{font-family:'Rajdhani',sans-serif;font-size:20px;font-weight:700;color:var(--navy);line-height:1}
+.r-wrd{font-size:8px;font-weight:800;color:var(--t3);letter-spacing:1px}
+.ri h3{font-size:15px;font-weight:900;color:var(--t1);margin-bottom:4px}
+.ri p{font-size:12px;color:var(--t2);line-height:1.5}
+.rb{margin-top:10px;height:7px;background:#EEF2FF;border-radius:4px;overflow:hidden}
+.rbf{height:100%;width:70%;background:linear-gradient(90deg,var(--saffron),var(--gold));border-radius:4px}
+
+.stats-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;padding:0 18px;margin-top:14px}
+.stat-c{background:#fff;border-radius:16px;padding:14px 10px;text-align:center;box-shadow:0 3px 12px rgba(0,0,0,0.06)}
+.stat-n{font-family:'Rajdhani',sans-serif;font-size:26px;font-weight:700;line-height:1;display:block}
+.stat-l{font-size:10px;font-weight:700;color:var(--t3);margin-top:3px;display:block}
+.stat-c:nth-child(1) .stat-n{color:var(--saffron)}
+.stat-c:nth-child(2) .stat-n{color:var(--green)}
+.stat-c:nth-child(3) .stat-n{color:var(--sky)}
+
+.daily-c{margin:14px 18px 0;background:linear-gradient(135deg,var(--saffron),var(--gold));border-radius:20px;padding:18px 20px;cursor:pointer;box-shadow:0 6px 24px rgba(255,98,0,0.35);position:relative;overflow:hidden}
+.daily-c::after{content:'🎯';position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:50px;opacity:0.18}
+.dc-tag{font-size:10px;font-weight:800;color:rgba(255,255,255,0.75);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:5px}
+.dc-nm{font-family:'Baloo 2',sans-serif;font-size:18px;font-weight:800;color:#fff;margin-bottom:4px}
+.dc-sb{font-size:12px;font-weight:700;color:rgba(255,255,255,0.80)}
+
+.streak-c{margin:14px 18px 0;background:#fff;border-radius:18px;padding:16px 18px;display:flex;align-items:center;gap:14px;box-shadow:0 3px 12px rgba(0,0,0,0.07)}
+.s-fire{font-size:36px}
+.s-inf h4{font-size:15px;font-weight:900;color:var(--t1)}
+.s-inf p{font-size:12px;color:var(--t2);margin-top:2px}
+.s-days{margin-left:auto;text-align:center}
+.s-num{font-family:'Rajdhani',sans-serif;font-size:32px;font-weight:700;color:var(--saffron);line-height:1}
+.s-lbl{font-size:10px;font-weight:800;color:var(--t3);letter-spacing:1px}
+
+/* Subject tiles */
+.subj-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 18px}
+.st{border-radius:20px;padding:18px 16px;cursor:pointer;transition:transform .15s}
+.st:active{transform:scale(0.96)}
+.st-ic{font-size:32px;margin-bottom:10px}
+.st-nm{font-size:14px;font-weight:900;color:var(--t1);margin-bottom:3px;line-height:1.2}
+.st-ct{font-size:11px;font-weight:700;color:var(--t2)}
+.st-bar{height:5px;background:rgba(0,0,0,0.10);border-radius:3px;margin-top:12px;overflow:hidden}
+.st-fill{height:100%;border-radius:3px}
+.p1{background:linear-gradient(145deg,#FFF3E0,#FFCCBC)} .p1 .st-fill{background:var(--saffron);width:72%}
+.p2{background:linear-gradient(145deg,#E3F2FD,#BBDEFB)} .p2 .st-fill{background:var(--sky);width:55%}
+.p3{background:linear-gradient(145deg,#E8F5E9,#C8E6C9)} .p3 .st-fill{background:var(--green);width:45%}
+.p4{background:linear-gradient(145deg,#FCE4EC,#F48FB1)} .p4 .st-fill{background:var(--pink);width:30%}
+.p5{background:linear-gradient(145deg,#E0F7FA,#80DEEA)} .p5 .st-fill{background:var(--teal);width:25%}
+.p6{background:linear-gradient(145deg,#FBE9E7,#FFAB91)} .p6 .st-fill{background:var(--orange);width:90%}
+
+/* ═══ PAPERS HUB ═══ */
+.hub-hero{background:linear-gradient(145deg,var(--navy),var(--navy2));padding:52px 18px 24px;position:relative;overflow:hidden}
+.hub-hero::after{content:'';position:absolute;bottom:-50px;right:-30px;width:140px;height:140px;border-radius:50%;background:rgba(255,98,0,0.15)}
+.hub-tag{font-size:11px;font-weight:800;color:rgba(255,255,255,0.55);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px}
+.hub-title{font-family:'Baloo 2',sans-serif;font-size:26px;font-weight:800;color:#fff;margin-bottom:4px}
+.hub-sub{font-size:13px;color:rgba(255,255,255,0.65);font-weight:600}
+
+.paper-section-lbl{font-size:11px;font-weight:900;color:var(--t3);letter-spacing:1.5px;text-transform:uppercase;margin:20px 0 10px}
+
+.ti-c{background:#fff;border-radius:18px;padding:16px;margin-bottom:12px;display:flex;align-items:center;gap:14px;box-shadow:0 3px 14px rgba(0,0,0,0.07);cursor:pointer;transition:transform .15s}
+.ti-c:active{transform:scale(0.98)}
+.ti-ic{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.i1{background:rgba(255,98,0,0.12)} .i2{background:rgba(2,136,209,0.12)} .i3{background:rgba(27,140,62,0.12)}
+.i4{background:rgba(194,24,91,0.12)} .i5{background:rgba(0,131,143,0.12)} .i6{background:rgba(230,81,0,0.12)}
+.ti-inf{flex:1;min-width:0}
+.ti-nm{font-size:14px;font-weight:900;color:var(--t1);margin-bottom:4px}
+.ti-mt{font-size:11px;font-weight:700;color:var(--t2);display:flex;gap:10px;flex-wrap:wrap}
+.ti-rt{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0}
+.ti-sc{font-size:12px;font-weight:900;color:var(--green)}
+.ti-btn{background:linear-gradient(135deg,var(--saffron),var(--gold));color:#fff;border:none;border-radius:10px;padding:7px 16px;font-size:12px;font-weight:900;cursor:pointer;font-family:'Nunito',sans-serif}
+
+/* ═══ TOPICS LIST ═══ */
+.pg-hero{padding:52px 18px 24px;position:relative;overflow:hidden}
+.pg-hero::after{content:'';position:absolute;bottom:-50px;right:-30px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,0.12)}
+.pg-tag{font-size:11px;font-weight:800;color:rgba(255,255,255,0.75);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px}
+.pg-title{font-family:'Baloo 2',sans-serif;font-size:24px;font-weight:800;color:#fff;margin-bottom:10px;line-height:1.1}
+.pg-chips{display:flex;gap:8px;flex-wrap:wrap}
+.pgc{background:rgba(255,255,255,0.22);border-radius:9px;padding:5px 12px;font-size:12px;font-weight:800;color:#fff}
+
+.ov-row{background:#fff;padding:16px 18px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;box-shadow:0 2px 10px rgba(0,0,0,0.06)}
+.ov-b{background:var(--bg);border-radius:13px;padding:12px;text-align:center}
+.ov-n{font-family:'Rajdhani',sans-serif;font-size:22px;font-weight:700;line-height:1}
+.ov-l{font-size:10px;font-weight:700;color:var(--t3);letter-spacing:.5px;margin-top:3px}
+
+.topics-body{padding:0 18px 20px}
+.tc-lbl{font-size:11px;font-weight:800;color:var(--t3);letter-spacing:1.5px;text-transform:uppercase;margin:20px 0 10px}
+.tc{background:#fff;border-radius:16px;padding:16px;margin-bottom:10px;display:flex;align-items:center;gap:14px;box-shadow:0 3px 12px rgba(0,0,0,0.07);cursor:pointer;transition:transform .15s;border-left:5px solid transparent}
+.tc:active{transform:scale(0.98)}
+.tc.done{border-left-color:var(--green)}
+.tc.go{border-left-color:var(--saffron)}
+.tc.locked{border-left-color:var(--t3);opacity:.55}
+.tc-ico{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.tc.done .tc-ico{background:rgba(27,140,62,0.12)}
+.tc.go   .tc-ico{background:rgba(255,98,0,0.12)}
+.tc.locked .tc-ico{background:var(--bg)}
+.tc-inf{flex:1;min-width:0}
+.tc-nm{font-size:14px;font-weight:800;color:var(--t1);margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tc-mt{font-size:11px;font-weight:700;color:var(--t2);display:flex;gap:10px;flex-wrap:wrap}
+.tc-rt{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0}
+.tc-acc{font-size:12px;font-weight:800;color:var(--green)}
+
+/* ═══ CONCEPT — 4 TABS ═══ */
+.con-hero{background:linear-gradient(150deg,var(--navy),var(--navy2) 70%);padding:50px 18px 20px;position:relative;overflow:hidden}
+.con-hero::before{content:'';position:absolute;top:-60px;right:-40px;width:200px;height:200px;border-radius:50%;background:rgba(255,98,0,0.12)}
+.ch-bdg{margin-bottom:10px}
+.ch-title{font-family:'Baloo 2',sans-serif;font-size:24px;font-weight:800;color:#fff;line-height:1.2;margin-bottom:10px}
+.ch-chips{display:flex;gap:8px;flex-wrap:wrap}
+.ch-chip{background:rgba(255,255,255,0.12);border-radius:9px;padding:5px 12px;font-size:12px;font-weight:800;color:rgba(255,255,255,0.85)}
+
+.tab-strip{background:#fff;display:grid;grid-template-columns:1fr 1fr 1fr 1fr;border-bottom:2.5px solid var(--border);position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(0,0,0,0.07)}
+.ctab{padding:13px 4px;text-align:center;cursor:pointer;border-bottom:3.5px solid transparent;margin-bottom:-2.5px;transition:all .2s;display:flex;flex-direction:column;align-items:center;gap:3px}
+.ctab-ic{font-size:18px}
+.ctab-tx{font-size:11px;font-weight:800;color:var(--t3);white-space:nowrap}
+.ctab.active .ctab-tx{color:var(--saffron)}
+.ctab.active{border-bottom-color:var(--saffron);background:rgba(255,98,0,0.04)}
+
+.cpane{display:none;padding:20px 18px 28px}
+.cpane.active{display:block;animation:fadeUp .25s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* Content blocks */
+.blk{border-radius:18px;padding:18px;margin-bottom:16px}
+.b-story{background:linear-gradient(145deg,#FFF8F0,#FFE8CC);border:1.5px solid rgba(255,98,0,0.18)}
+.b-form{background:linear-gradient(145deg,var(--navy),#1E3A8A)}
+.b-mem{background:linear-gradient(145deg,#F5F0FF,#E9DEFF);border:1.5px solid rgba(109,40,217,0.18)}
+.b-ex{background:#fff;border:1.5px solid var(--border);box-shadow:0 3px 12px rgba(0,0,0,0.06)}
+.b-trick{background:linear-gradient(145deg,#FFFCF0,#FFF3CC);border:1.5px solid rgba(255,179,0,0.28);border-left:5px solid var(--gold)}
+.b-alert{background:linear-gradient(145deg,#F0FFF4,#DCFCE7);border:1.5px solid rgba(27,140,62,0.20);border-left:5px solid var(--green)}
+.b-warn{background:linear-gradient(145deg,#FFF8F0,#FFEDD5);border:1.5px solid rgba(230,81,0,0.20);border-left:5px solid var(--orange)}
+.b-coming{background:linear-gradient(145deg,#EEF2FF,#E0E7FF);border:1.5px solid rgba(99,102,241,0.20);border-left:5px solid #6366F1}
+
+.blk-lbl{font-size:10px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.b-story .blk-lbl{color:var(--saffron)} .b-form .blk-lbl{color:var(--gold2)} .b-mem .blk-lbl{color:var(--purple)}
+.b-ex .blk-lbl{color:var(--sky)} .b-trick .blk-lbl{color:#8B6200} .b-alert .blk-lbl{color:var(--green)}
+.b-warn .blk-lbl{color:var(--orange)} .b-coming .blk-lbl{color:#6366F1}
+.blk-title{font-family:'Baloo 2',sans-serif;font-size:17px;font-weight:800;color:var(--t1);margin-bottom:8px}
+.b-form .blk-title{color:#fff}
+.blk-txt{font-size:14px;line-height:1.70;font-weight:600;color:var(--t1)}
+.b-form .blk-txt{color:rgba(255,255,255,0.80)}
+.hl{font-weight:900;color:var(--saffron)}
+
+.fbox{background:rgba(255,255,255,0.10);border-radius:12px;padding:12px 14px;margin:8px 0;font-family:'Rajdhani',sans-serif;font-size:18px;font-weight:700;color:#fff;text-align:center}
+.fsub{font-size:11px;color:rgba(255,255,255,0.55);text-align:center;margin-top:4px;font-weight:700}
+.step-list{display:flex;flex-direction:column;gap:10px}
+.step-row{display:flex;gap:12px;align-items:flex-start}
+.step-n{width:26px;height:26px;border-radius:8px;flex-shrink:0;background:linear-gradient(135deg,var(--saffron),var(--gold));color:#fff;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.step-t{font-size:13px;font-weight:700;color:var(--t1);line-height:1.55;flex:1}
+.q-box{background:var(--bg);border-radius:12px;padding:13px;font-size:14px;font-weight:800;color:var(--t1);margin-bottom:14px;line-height:1.5}
+.ans-box{background:rgba(27,140,62,0.10);border-radius:10px;padding:11px 14px;font-size:14px;font-weight:900;color:var(--green);margin-top:10px;border-left:4px solid var(--green)}
+
+/* PYQ */
+.ya-card{background:linear-gradient(145deg,var(--navy),#1E3A8A);border-radius:18px;padding:18px;margin-bottom:16px}
+.ya-lbl{font-size:10px;font-weight:900;color:var(--gold2);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:14px}
+.yb-row{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.yb-yr{font-size:12px;font-weight:800;color:rgba(255,255,255,0.70);width:38px;flex-shrink:0}
+.yb-tr{flex:1;height:9px;background:rgba(255,255,255,0.10);border-radius:5px;overflow:hidden}
+.yb-fl{height:100%;border-radius:5px;background:linear-gradient(90deg,var(--saffron),var(--gold2))}
+.yb-ct{font-size:12px;font-weight:800;color:var(--gold2);width:24px;text-align:right;flex-shrink:0}
+.pyq-yr-b{display:inline-flex;align-items:center;gap:6px;background:var(--navy);border-radius:9px;padding:5px 12px;font-size:11px;font-weight:800;color:var(--gold2);margin-bottom:12px}
+.pyq-c{background:#fff;border-radius:18px;padding:18px;box-shadow:0 3px 14px rgba(0,0,0,0.08);margin-bottom:14px;border:1.5px solid var(--border)}
+.pyq-q{font-size:14px;font-weight:800;color:var(--t1);line-height:1.55;margin-bottom:14px}
+.pyq-opts{display:flex;flex-direction:column;gap:9px}
+.pyq-opt{display:flex;align-items:center;gap:12px;background:var(--bg);border-radius:12px;padding:11px 14px;font-size:13px;font-weight:700;color:var(--t1);cursor:pointer;border:2px solid transparent;transition:all .2s}
+.pyq-opt-l{width:28px;height:28px;border-radius:9px;background:rgba(0,0,0,0.07);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;flex-shrink:0}
+.pyq-opt.correct{background:rgba(27,140,62,0.10);border-color:var(--green);color:var(--green)}
+.pyq-opt.correct .pyq-opt-l{background:var(--green);color:#fff}
+.pyq-opt.wrong{background:rgba(211,47,47,0.08);border-color:var(--red);color:var(--red)}
+.pyq-opt.wrong .pyq-opt-l{background:var(--red);color:#fff}
+.pyq-exp{display:none;margin-top:14px;background:rgba(2,136,209,0.08);border-radius:12px;padding:14px;animation:fadeUp .25s ease}
+.pyq-exp-l{font-size:10px;font-weight:900;color:var(--sky);letter-spacing:1.2px;text-transform:uppercase;margin-bottom:6px}
+.pyq-exp-t{font-size:13px;font-weight:700;color:var(--t1);line-height:1.6}
+
+/* Practice */
+.pq-c{background:#fff;border-radius:18px;padding:18px;box-shadow:0 3px 14px rgba(0,0,0,0.07);margin-bottom:14px;border:1.5px solid var(--border)}
+.pq-tr{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.pq-nn{font-size:11px;font-weight:800;color:var(--t3)}
+.pq-q{font-size:14px;font-weight:800;color:var(--t1);line-height:1.55;margin-bottom:14px}
+.pq-opts{display:flex;flex-direction:column;gap:9px}
+.pq-opt{display:flex;align-items:center;gap:12px;background:var(--bg);border-radius:12px;padding:11px 14px;font-size:13px;font-weight:700;color:var(--t1);cursor:pointer;border:2px solid transparent;transition:all .2s}
+.pq-opt-l{width:28px;height:28px;border-radius:9px;background:rgba(0,0,0,0.07);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;flex-shrink:0}
+.pq-opt.ok{background:rgba(27,140,62,0.10);border-color:var(--green);color:var(--green)}
+.pq-opt.ok .pq-opt-l{background:var(--green);color:#fff}
+.pq-opt.bad{background:rgba(211,47,47,0.08);border-color:var(--red);color:var(--red)}
+.pq-opt.bad .pq-opt-l{background:var(--red);color:#fff}
+.pq-exp{display:none;margin-top:14px;background:rgba(2,136,209,0.08);border-radius:12px;padding:14px;animation:fadeUp .25s ease}
+.pq-exp-l{font-size:10px;font-weight:900;color:var(--sky);letter-spacing:1.2px;text-transform:uppercase;margin-bottom:6px}
+.pq-exp-t{font-size:13px;font-weight:700;color:var(--t1);line-height:1.6}
+
+/* ═══ TESTS ═══ */
+.tests-hdr{background:#fff;padding:52px 18px 18px;border-bottom:2px solid var(--border)}
+.th-title{font-family:'Baloo 2',sans-serif;font-size:24px;font-weight:800;color:var(--t1)}
+.th-sub{font-size:13px;color:var(--t2);font-weight:700;margin-top:3px}
+.tt-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:18px 18px 0}
+.tt-c{border-radius:20px;padding:18px 16px;cursor:pointer;transition:transform .15s}
+.tt-c:active{transform:scale(0.96)}
+.tt1{background:linear-gradient(145deg,#FFF3E0,#FFE0B2)}
+.tt2{background:linear-gradient(145deg,#E3F2FD,#BBDEFB)}
+.tt3{background:linear-gradient(145deg,#E8F5E9,#C8E6C9)}
+.tt4{background:linear-gradient(145deg,#F3E5F5,#CE93D8)}
+.tt-ic{font-size:34px;margin-bottom:10px}
+.tt-nm{font-size:15px;font-weight:900;color:var(--t1)}
+.tt-ct{font-size:11px;font-weight:700;color:var(--t2);margin-top:3px}
+
+/* ═══ MOCK TEST ═══ */
+.test-hdr{background:#fff;padding:50px 18px 16px;border-bottom:2px solid var(--border);box-shadow:0 2px 12px rgba(0,0,0,0.07)}
+.t-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.t-type{font-size:11px;font-weight:800;color:var(--t3);letter-spacing:1.2px;text-transform:uppercase;margin-bottom:3px}
+.t-title{font-family:'Baloo 2',sans-serif;font-size:20px;font-weight:800;color:var(--t1)}
+.timer-pill{display:flex;align-items:center;gap:7px;background:linear-gradient(135deg,var(--red),#B71C1C);border-radius:12px;padding:9px 14px;box-shadow:0 4px 14px rgba(211,47,47,0.35)}
+.tdot{width:8px;height:8px;background:#fff;border-radius:50%;animation:blink 1s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.t-val{font-family:'Rajdhani',sans-serif;font-size:22px;font-weight:700;color:#fff;line-height:1}
+.t-prg{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.t-qc{font-size:12px;font-weight:800;color:var(--t2)}
+.t-sc-lbl{font-size:12px;font-weight:800;color:var(--t2)}
+.dot-strip{display:flex;gap:4px;flex-wrap:wrap}
+.qdot{width:24px;height:7px;border-radius:4px;background:var(--bg);transition:background .2s}
+.qdot.answered{background:var(--green)}
+.qdot.current{background:var(--saffron)}
+.qdot.skipped{background:var(--gold)}
+.t-body{padding:20px 18px}
+.q-mr{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.q-nl{font-size:12px;font-weight:800;color:var(--t3)}
+.q-txt{font-size:16px;font-weight:800;color:var(--t1);line-height:1.55;margin-bottom:20px}
+.t-opts{display:flex;flex-direction:column;gap:11px;margin-bottom:22px}
+.t-opt{display:flex;align-items:center;gap:14px;background:#fff;border:2px solid var(--border);border-radius:16px;padding:15px 16px;font-size:14px;font-weight:700;color:var(--t1);cursor:pointer;transition:all .2s}
+.t-opt:active{transform:scale(0.98)}
+.opt-c{width:32px;height:32px;border-radius:50%;border:2.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;flex-shrink:0;transition:all .2s}
+.t-opt.sel{border-color:var(--saffron);background:rgba(255,98,0,0.06);color:var(--saffron)}
+.t-opt.sel .opt-c{border-color:var(--saffron);background:var(--saffron);color:#fff}
+.t-opt.rok{border-color:var(--green);background:rgba(27,140,62,0.08);color:var(--green)}
+.t-opt.rok .opt-c{border-color:var(--green);background:var(--green);color:#fff}
+.t-opt.rbd{border-color:var(--red);background:rgba(211,47,47,0.06);color:var(--red)}
+.t-opt.rbd .opt-c{border-color:var(--red);background:var(--red);color:#fff}
+.t-nav{display:flex;gap:12px}
+.btn-skip{flex:1;background:var(--bg);border:none;border-radius:14px;padding:15px;font-family:'Nunito',sans-serif;font-size:14px;font-weight:800;color:var(--t2);cursor:pointer}
+.btn-nxt{flex:2;background:linear-gradient(135deg,var(--saffron),var(--gold));border:none;border-radius:14px;padding:15px;font-family:'Nunito',sans-serif;font-size:15px;font-weight:900;color:#fff;cursor:pointer;box-shadow:0 5px 18px rgba(255,98,0,0.35)}
+
+/* Result */
+#t-result{display:none;padding:20px 18px 30px;animation:fadeUp .4s ease}
+.res-hero{text-align:center;margin-bottom:22px}
+.res-ring{width:110px;height:110px;border-radius:50%;background:linear-gradient(135deg,var(--saffron),var(--gold));margin:0 auto 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 10px 35px rgba(255,98,0,0.40)}
+.res-pct{font-family:'Rajdhani',sans-serif;font-size:30px;font-weight:700;color:#fff;line-height:1}
+.res-ring-lbl{font-size:10px;font-weight:900;color:rgba(255,255,255,0.80);letter-spacing:1px}
+.res-title{font-family:'Baloo 2',sans-serif;font-size:22px;font-weight:800;color:var(--t1)}
+.res-sub{font-size:13px;color:var(--t2);margin-top:4px;font-weight:700}
+.res-boxes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:18px}
+.res-box{background:#fff;border-radius:16px;padding:14px;text-align:center;box-shadow:0 3px 12px rgba(0,0,0,0.07)}
+.res-bn{font-family:'Rajdhani',sans-serif;font-size:28px;font-weight:700;line-height:1}
+.res-bl{font-size:10px;font-weight:800;color:var(--t3);letter-spacing:.5px;margin-top:3px}
+.res-box:nth-child(1) .res-bn{color:var(--green)}
+.res-box:nth-child(2) .res-bn{color:var(--red)}
+.res-box:nth-child(3) .res-bn{color:var(--gold)}
+.res-bkd{background:#fff;border-radius:18px;padding:18px;box-shadow:0 3px 12px rgba(0,0,0,0.07);margin-bottom:18px}
+.rbd-l{font-size:11px;font-weight:900;color:var(--t3);letter-spacing:1.2px;text-transform:uppercase;margin-bottom:14px}
+.rbd-r{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.rbd-n{font-size:12px;font-weight:800;color:var(--t2);width:80px;flex-shrink:0}
+.rbd-t{flex:1;height:8px;background:var(--bg);border-radius:4px;overflow:hidden}
+.rbd-f{height:100%;border-radius:4px}
+.rbd-p{font-size:12px;font-weight:800;color:var(--t1);width:36px;text-align:right;flex-shrink:0}
+
+/* ═══ PROFILE ═══ */
+.pf-hero{background:linear-gradient(150deg,var(--navy),var(--navy2));padding:52px 18px 28px;text-align:center}
+.pf-av{width:84px;height:84px;border-radius:26px;background:linear-gradient(135deg,var(--saffron),var(--gold));margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-size:38px;box-shadow:0 8px 28px rgba(255,98,0,0.45)}
+.pf-nm{font-family:'Baloo 2',sans-serif;font-size:22px;font-weight:800;color:#fff;margin-bottom:4px}
+.pf-tg{font-size:13px;color:rgba(255,255,255,0.65);font-weight:700;margin-bottom:14px}
+.pf-chips{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.pfc{background:rgba(255,255,255,0.14);border-radius:10px;padding:5px 12px;font-size:12px;font-weight:800;color:rgba(255,255,255,0.85)}
+.pf-stats{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;padding:16px 18px;background:#fff}
+.ps-b{text-align:center;background:var(--bg);border-radius:13px;padding:12px 8px}
+.ps-n{font-family:'Rajdhani',sans-serif;font-size:20px;font-weight:700;line-height:1}
+.ps-l{font-size:9px;font-weight:800;color:var(--t3);letter-spacing:.5px;margin-top:3px}
+.ps-b:nth-child(1) .ps-n{color:var(--saffron)}
+.ps-b:nth-child(2) .ps-n{color:var(--sky)}
+.ps-b:nth-child(3) .ps-n{color:var(--green)}
+.ps-b:nth-child(4) .ps-n{color:var(--gold)}
+.menu-sec{padding:10px 18px 20px}
+.mc{background:#fff;border-radius:18px;padding:16px;display:flex;align-items:center;gap:14px;margin-bottom:10px;box-shadow:0 3px 12px rgba(0,0,0,0.06);cursor:pointer;transition:transform .15s}
+.mc:active{transform:scale(0.98)}
+.mc-ic{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.mi1{background:rgba(255,98,0,0.10)} .mi2{background:rgba(2,136,209,0.10)} .mi3{background:rgba(27,140,62,0.10)} .mi4{background:rgba(255,179,0,0.15)} .mi5{background:rgba(109,40,217,0.10)}
+.mc-tx h4{font-size:14px;font-weight:900;color:var(--t1)}
+.mc-tx p{font-size:12px;color:var(--t2);font-weight:700;margin-top:2px}
+.mc-ar{margin-left:auto;font-size:20px;color:var(--t3)}
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- ══════════ HOME ══════════ -->
+<div class="screen active" id="s-home">
+  <div class="home-hero">
+    <div class="home-top">
+      <div><div class="h-hi">నమస్కారం 👋 Good Morning</div><div class="h-name">Ravi Kumar</div></div>
+      <div class="h-av">👮</div>
+    </div>
+    <div class="cd-pill">
+      <div><div class="cd-lbl">🎯 Next Exam</div><div class="cd-name">AP SI Written 2025</div></div>
+      <div class="cd-boxes">
+        <div class="cdb"><span class="cdb-n" id="cd-d">--</span><span class="cdb-l">DAYS</span></div>
+        <div class="csep">:</div>
+        <div class="cdb"><span class="cdb-n" id="cd-h">--</span><span class="cdb-l">HRS</span></div>
+        <div class="csep">:</div>
+        <div class="cdb"><span class="cdb-n" id="cd-m">--</span><span class="cdb-l">MIN</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ready-card">
+    <div class="rw">
+      <svg class="r-svg" viewBox="0 0 80 80">
+        <defs><linearGradient id="rg" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#FF6200"/><stop offset="100%" style="stop-color:#FFB300"/></linearGradient></defs>
+        <circle class="r-bg" cx="40" cy="40" r="34"/><circle class="r-fill" cx="40" cy="40" r="34"/>
+      </svg>
+      <div class="r-lbl"><span class="r-pct">70%</span><span class="r-wrd">READY</span></div>
+    </div>
+    <div class="ri">
+      <h3>Exam Readiness Score</h3>
+      <p>Complete <strong>3 more topics</strong> to reach 80% readiness</p>
+      <div class="rb"><div class="rbf"></div></div>
+    </div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-c"><span class="stat-n">56</span><span class="stat-l">Topics Done</span></div>
+    <div class="stat-c"><span class="stat-n">2,140</span><span class="stat-l">Q Solved</span></div>
+    <div class="stat-c"><span class="stat-n">18</span><span class="stat-l">Tests Given</span></div>
+  </div>
+
+  <div class="daily-c" onclick="startTest('topic')">
+    <div class="dc-tag">⚡ Daily Challenge</div>
+    <div class="dc-nm">Ratio &amp; Proportion</div>
+    <div class="dc-sb">10 Questions · 15 Min · 50 XP</div>
+  </div>
+
+  <div class="streak-c">
+    <div class="s-fire">🔥</div>
+    <div class="s-inf"><h4>Study Streak!</h4><p>Don't break the chain</p></div>
+    <div class="s-days"><div class="s-num">21</div><div class="s-lbl">DAYS</div></div>
+  </div>
+
+  <div class="sec-hdr"><div class="sec-title">📋 Papers &amp; Subjects</div><div class="sec-link" onclick="nav('s-papers')">See All</div></div>
+
+  <div class="subj-grid">
+    <div class="st p1" onclick="showPaper('paper1')"><div class="st-ic">🔢</div><div class="st-nm">Paper I — Arithmetic</div><div class="st-ct">SSC Standard · 14 Topics</div><div class="st-bar"><div class="st-fill"></div></div></div>
+    <div class="st p2" onclick="showPaper('paper2')"><div class="st-ic">💡</div><div class="st-nm">Paper I — Reasoning</div><div class="st-ct">Mental Ability · 10 Topics</div><div class="st-bar"><div class="st-fill"></div></div></div>
+    <div class="st p3" onclick="showPaper('paper3')"><div class="st-ic">🌏</div><div class="st-nm">Paper II — Gen. Studies</div><div class="st-ct">Degree Std · 5 Areas · 19 Topics</div><div class="st-bar"><div class="st-fill"></div></div></div>
+    <div class="st p4" onclick="showPaper('paper4')"><div class="st-ic">🗣️</div><div class="st-nm">Final — English</div><div class="st-ct">Degree Standard · 6 Skills</div><div class="st-bar"><div class="st-fill"></div></div></div>
+    <div class="st p5" onclick="showPaper('paper5')"><div class="st-ic">📝</div><div class="st-nm">Final — Telugu</div><div class="st-ct">Degree Standard · 6 Skills</div><div class="st-bar"><div class="st-fill"></div></div></div>
+    <div class="st p6" onclick="showPaper('paper6')"><div class="st-ic">🏃</div><div class="st-nm">PET — Physical Test</div><div class="st-ct">All Events Covered</div><div class="st-bar"><div class="st-fill"></div></div></div>
+  </div>
+  <div style="height:16px"></div>
+</div>
+
+<!-- ══════════ PAPERS HUB ══════════ -->
+<div class="screen" id="s-papers">
+  <div class="hub-hero">
+    <div class="back-row" onclick="nav('s-home')"><button class="back-btn">←</button><span class="back-lbl">Home</span></div>
+    <div class="hub-tag">AP Police SI / Constable</div>
+    <div class="hub-title">Official Syllabus</div>
+    <div class="hub-sub">SLPRB Notification — All Papers</div>
+  </div>
+  <div style="padding:0 18px 20px">
+    <div class="paper-section-lbl">📋 PRELIMINARY WRITTEN EXAM</div>
+    <div class="ti-c" onclick="showPaper('paper1')"><div class="ti-ic i1">🔢</div><div class="ti-inf"><div class="ti-nm">Paper I — Arithmetic (SSC Standard)</div><div class="ti-mt"><span>14 Topics</span><span>100 Q</span><span>⭐ High Priority</span></div></div><div class="ti-rt"><button class="ti-btn">Study</button></div></div>
+    <div class="ti-c" onclick="showPaper('paper2')"><div class="ti-ic i2">💡</div><div class="ti-inf"><div class="ti-nm">Paper I — Reasoning / Mental Ability</div><div class="ti-mt"><span>10 Topics</span><span>100 Q</span><span>Verbal &amp; Non-Verbal</span></div></div><div class="ti-rt"><button class="ti-btn">Study</button></div></div>
+    <div class="ti-c" onclick="showPaper('paper3')"><div class="ti-ic i3">🌏</div><div class="ti-inf"><div class="ti-nm">Paper II — General Studies (Degree Std)</div><div class="ti-mt"><span>5 Areas · 19 Topics</span><span>100 Q</span></div></div><div class="ti-rt"><button class="ti-btn">Study</button></div></div>
+    <div class="paper-section-lbl">📋 FINAL WRITTEN EXAM</div>
+    <div class="ti-c" onclick="showPaper('paper4')"><div class="ti-ic i4">🗣️</div><div class="ti-inf"><div class="ti-nm">Paper I — English (Degree Standard)</div><div class="ti-mt"><span>Essay · Comprehension · Précis</span><span>Letter &amp; Report Writing</span></div></div><div class="ti-rt"><button class="ti-btn">Study</button></div></div>
+    <div class="ti-c" onclick="showPaper('paper5')"><div class="ti-ic i5">📝</div><div class="ti-inf"><div class="ti-nm">Paper II — Telugu (Degree Standard)</div><div class="ti-mt"><span>Essay · Comprehension · Précis</span><span>Translation Eng↔Tel</span></div></div><div class="ti-rt"><button class="ti-btn">Study</button></div></div>
+    <div class="ti-c" onclick="showPaper('paper1')"><div class="ti-ic i1">🔢</div><div class="ti-inf"><div class="ti-nm">Paper III — Arithmetic &amp; Reasoning</div><div class="ti-mt"><span>200 Questions</span><span>Same topics · higher volume</span></div></div><div class="ti-rt"><button class="ti-btn">Study</button></div></div>
+    <div class="ti-c" onclick="showPaper('paper3')"><div class="ti-ic i3">🌏</div><div class="ti-inf"><div class="ti-nm">Paper IV — General Studies (Degree Std)</div><div class="ti-mt"><span>200 Questions</span><span>Same 5 areas · higher volume</span></div></div><div class="ti-rt"><button class="ti-btn">Study</button></div></div>
+    <div class="paper-section-lbl">🏃 PHYSICAL EFFICIENCY TEST</div>
+    <div class="ti-c" onclick="showPaper('paper6')"><div class="ti-ic i6">🏃</div><div class="ti-inf"><div class="ti-nm">PET — Physical Efficiency Test</div><div class="ti-mt"><span>Running · Jumps · Shot Put</span><span>Male &amp; Female Standards</span></div></div><div class="ti-rt"><button class="ti-btn">Study</button></div></div>
+  </div>
+</div>
+
+<!-- ══════════ TOPICS LIST ══════════ -->
+<div class="screen" id="s-topics">
+  <div class="pg-hero" id="topics-hero" style="background:linear-gradient(145deg,var(--saffron),var(--gold))">
+    <div class="back-row" onclick="nav('s-papers')"><button class="back-btn">←</button><span class="back-lbl">Papers</span></div>
+    <div class="pg-tag" id="topics-tag">Paper I</div>
+    <div class="pg-title" id="topics-title">Topics</div>
+    <div class="pg-chips" id="topics-chips"></div>
+  </div>
+  <div class="ov-row">
+    <div class="ov-b"><div class="ov-n" style="color:var(--saffron)" id="ov-done">0%</div><div class="ov-l">DONE</div></div>
+    <div class="ov-b"><div class="ov-n" style="color:var(--sky)" id="ov-q">0</div><div class="ov-l">Q SOLVED</div></div>
+    <div class="ov-b"><div class="ov-n" style="color:var(--green)" id="ov-acc">0%</div><div class="ov-l">ACCURACY</div></div>
+  </div>
+  <div class="topics-body" id="topics-list"></div>
+</div>
+
+<!-- ══════════ CONCEPT SCREEN ══════════ -->
+<div class="screen" id="s-concept">
+  <div class="con-hero">
+    <div class="back-row" onclick="nav('s-topics')"><button class="back-btn">←</button><span class="back-lbl" id="con-back">Topics</span></div>
+    <div class="ch-bdg"><span class="chip c-gd" id="con-badge">⭐ High Weightage</span></div>
+    <div class="ch-title" id="con-title">Topic</div>
+    <div class="ch-chips" id="con-chips"></div>
+  </div>
+  <div class="tab-strip">
+    <div class="ctab active" id="tab-concept"  onclick="switchTab('concept')"> <span class="ctab-ic">📖</span><span class="ctab-tx">Concept</span></div>
+    <div class="ctab"        id="tab-pyq"      onclick="switchTab('pyq')">     <span class="ctab-ic">📄</span><span class="ctab-tx">PYQ</span></div>
+    <div class="ctab"        id="tab-practice" onclick="switchTab('practice')"><span class="ctab-ic">✏️</span><span class="ctab-tx">Practice</span></div>
+    <div class="ctab"        id="tab-tips"     onclick="switchTab('tips')">    <span class="ctab-ic">⚡</span><span class="ctab-tx">Tips</span></div>
+  </div>
+  <div class="sb">
+    <div class="cpane active" id="pane-concept"></div>
+    <div class="cpane"        id="pane-pyq"></div>
+    <div class="cpane"        id="pane-practice"></div>
+    <div class="cpane"        id="pane-tips"></div>
+  </div>
+</div>
+
+<!-- ══════════ TESTS ══════════ -->
+<div class="screen" id="s-tests">
+  <div class="tests-hdr"><div class="th-title">📝 Tests</div><div class="th-sub">Mock Tests · Grand Tests · Previous Papers</div></div>
+  <div class="tt-grid">
+    <div class="tt-c tt1" onclick="startTest('topic')"><div class="tt-ic">🎯</div><div class="tt-nm">Topic Mocks</div><div class="tt-ct">56 Tests</div></div>
+    <div class="tt-c tt2" onclick="startTest('grand')"><div class="tt-ic">📋</div><div class="tt-nm">Grand Tests</div><div class="tt-ct">8 Full Papers</div></div>
+    <div class="tt-c tt3" onclick="startTest('prev')"><div class="tt-ic">📄</div><div class="tt-nm">Prev. Papers</div><div class="tt-ct">10 Years</div></div>
+    <div class="tt-c tt4" onclick="startTest('daily')"><div class="tt-ic">⚡</div><div class="tt-nm">Daily Quiz</div><div class="tt-ct">Today's Set</div></div>
+  </div>
+  <div style="padding:0 18px 20px">
+    <div class="sec-hdr" style="padding:0;margin-top:20px;margin-bottom:14px"><div class="sec-title">🔥 Recommended</div></div>
+    <div class="ti-c" onclick="startTest('topic')"><div class="ti-ic i1">📊</div><div class="ti-inf"><div class="ti-nm">Ratio &amp; Proportion Mock</div><div class="ti-mt"><span>⏱ 15 min</span><span>❓ 10 Q</span><span>⭐ Priority</span></div></div><div class="ti-rt"><button class="ti-btn">Start</button></div></div>
+    <div class="ti-c" onclick="startTest('topic')"><div class="ti-ic i2">📈</div><div class="ti-inf"><div class="ti-nm">Percentage Master Test</div><div class="ti-mt"><span>⏱ 20 min</span><span>❓ 15 Q</span></div></div><div class="ti-rt"><div class="ti-sc" style="font-size:12px;font-weight:900;color:var(--green)">Best: 73%</div><button class="ti-btn">Retry</button></div></div>
+    <div class="ti-c" onclick="startTest('grand')"><div class="ti-ic i3">🏆</div><div class="ti-inf"><div class="ti-nm">AP SI Grand Test #3</div><div class="ti-mt"><span>⏱ 90 min</span><span>❓ 120 Q</span><span>🔥 Full Paper</span></div></div><div class="ti-rt"><button class="ti-btn" style="background:var(--navy)">Start</button></div></div>
+    <div class="ti-c" onclick="startTest('prev')"><div class="ti-ic i1">📄</div><div class="ti-inf"><div class="ti-nm">AP SI 2023 Official Paper</div><div class="ti-mt"><span>⏱ 90 min</span><span>❓ 100 Q</span><span>📆 Official</span></div></div><div class="ti-rt"><div class="ti-sc" style="font-size:12px;font-weight:900;color:var(--green)">Best: 81%</div><button class="ti-btn">Retry</button></div></div>
+    <div class="ti-c" onclick="startTest('daily')"><div class="ti-ic i2">⚡</div><div class="ti-inf"><div class="ti-nm">Today's Daily Quiz — GK</div><div class="ti-mt"><span>⏱ 10 min</span><span>❓ 10 Q</span><span>🌟 50 XP</span></div></div><div class="ti-rt"><button class="ti-btn">Start</button></div></div>
+    <div class="ti-c" onclick="startTest('prev')"><div class="ti-ic i3">📄</div><div class="ti-inf"><div class="ti-nm">AP Constable 2022 Paper</div><div class="ti-mt"><span>⏱ 90 min</span><span>❓ 100 Q</span></div></div><div class="ti-rt"><div class="ti-sc" style="font-size:12px;font-weight:900;color:var(--green)">Best: 68%</div><button class="ti-btn">Retry</button></div></div>
+  </div>
+</div>
+
+<!-- ══════════ MOCK TEST ══════════ -->
+<div class="screen" id="s-test">
+  <div class="test-hdr">
+    <div class="t-top">
+      <div><div class="t-type" id="t-type">📝 Topic Mock Test</div><div class="t-title" id="t-name">Ratio &amp; Proportion</div></div>
+      <div class="timer-pill"><div class="tdot"></div><div class="t-val" id="t-timer">15:00</div></div>
+    </div>
+    <div class="t-prg"><div class="t-qc">Q <span id="t-qn">1</span>/10</div><div class="t-sc-lbl">Score: <span id="t-sc" style="color:var(--green);font-weight:900">0</span>/10</div></div>
+    <div class="dot-strip" id="t-dots"></div>
+  </div>
+  <div class="sb">
+    <div class="t-body" id="t-body"></div>
+    <div id="t-result">
+      <div class="res-hero">
+        <div class="res-ring"><div class="res-pct" id="r-pct">0%</div><div class="res-ring-lbl">SCORE</div></div>
+        <div class="res-title" id="r-title">Well Done!</div>
+        <div class="res-sub" id="r-sub">Keep practicing</div>
+      </div>
+      <div class="res-boxes">
+        <div class="res-box"><div class="res-bn" id="r-cor">0</div><div class="res-bl">CORRECT</div></div>
+        <div class="res-box"><div class="res-bn" id="r-wrg">0</div><div class="res-bl">WRONG</div></div>
+        <div class="res-box"><div class="res-bn" id="r-skp">0</div><div class="res-bl">SKIPPED</div></div>
+      </div>
+      <div class="res-bkd">
+        <div class="rbd-l">Performance by Difficulty</div>
+        <div class="rbd-r"><div class="rbd-n">Easy</div><div class="rbd-t"><div class="rbd-f" id="rb-e" style="background:var(--green);width:0%"></div></div><div class="rbd-p" id="rp-e">0%</div></div>
+        <div class="rbd-r"><div class="rbd-n">Medium</div><div class="rbd-t"><div class="rbd-f" id="rb-m" style="background:var(--gold);width:0%"></div></div><div class="rbd-p" id="rp-m">0%</div></div>
+        <div class="rbd-r"><div class="rbd-n">Hard</div><div class="rbd-t"><div class="rbd-f" id="rb-h" style="background:var(--red);width:0%"></div></div><div class="rbd-p" id="rp-h">0%</div></div>
+      </div>
+      <div style="padding:0 0 10px"><button class="btn-p" onclick="nav('s-concept')">📖 Review Concept Again</button></div>
+      <div style="padding:0 0 20px"><button class="btn-o" onclick="restartTest()">🔁 Retry Test</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PROFILE ══════════ -->
+<div class="screen" id="s-profile">
+  <div class="pf-hero">
+    <div class="pf-av">👮</div>
+    <div class="pf-nm">Ravi Kumar</div>
+    <div class="pf-tg">🎯 Target: AP Sub-Inspector 2025</div>
+    <div class="pf-chips"><div class="pfc">🔥 21 Day Streak</div><div class="pfc">🏅 Rank #47</div><div class="pfc">Elite Plan</div></div>
+  </div>
+  <div class="pf-stats">
+    <div class="ps-b"><div class="ps-n">56</div><div class="ps-l">TOPICS</div></div>
+    <div class="ps-b"><div class="ps-n">2140</div><div class="ps-l">Q DONE</div></div>
+    <div class="ps-b"><div class="ps-n">83%</div><div class="ps-l">ACCURACY</div></div>
+    <div class="ps-b"><div class="ps-n">18</div><div class="ps-l">TESTS</div></div>
+  </div>
+  <div class="menu-sec">
+    <div class="mc"><div class="mc-ic mi1">📊</div><div class="mc-tx"><h4>My Progress Report</h4><p>Subject-wise deep analysis</p></div><div class="mc-ar">›</div></div>
+    <div class="mc"><div class="mc-ic mi2">🏆</div><div class="mc-tx"><h4>Leaderboard</h4><p>Rank #47 in your batch</p></div><div class="mc-ar">›</div></div>
+    <div class="mc"><div class="mc-ic mi3">📅</div><div class="mc-tx"><h4>Study Planner</h4><p>Personalised daily schedule</p></div><div class="mc-ar">›</div></div>
+    <div class="mc"><div class="mc-ic mi4">⭐</div><div class="mc-tx"><h4>Saved Questions</h4><p>148 bookmarked questions</p></div><div class="mc-ar">›</div></div>
+    <div class="mc"><div class="mc-ic mi5">🎯</div><div class="mc-tx"><h4>Target Tracker</h4><p>70% readiness → Goal: 90%</p></div><div class="mc-ar">›</div></div>
+  </div>
+</div>
+
+<!-- ══════════ BOTTOM NAV ══════════ -->
+<div class="bnav">
+  <div class="bn active" id="bn-home"    onclick="navTab('s-home','bn-home')">   <div class="bn-ic">🏠</div><div class="bn-lb">Home</div></div>
+  <div class="bn"        id="bn-papers"  onclick="navTab('s-papers','bn-papers')"><div class="bn-ic">📚</div><div class="bn-lb">Learn</div></div>
+  <div class="bn"        id="bn-tests"   onclick="navTab('s-tests','bn-tests')">  <div class="bn-ic">📝</div><div class="bn-lb">Tests</div></div>
+  <div class="bn"        id="bn-profile" onclick="navTab('s-profile','bn-profile')"><div class="bn-ic">👤</div><div class="bn-lb">Profile</div></div>
+</div>
+</div><!-- #app -->
+
+<script>
+/* ═══════════════════════════════════════════
+   FULL SYLLABUS DATA — from official PDF
+═══════════════════════════════════════════ */
+const PAPERS = {
+  paper1:{
+    tag:'📋 PAPER I — Preliminary Exam',
+    title:'Arithmetic (SSC Standard)',
+    color:'linear-gradient(145deg,#FF6200,#FFB300)',
+    stats:{done:'72%',q:'1,240',acc:'84%'},
+    chips:['14 Topics','⭐ High Priority','SSC Level'],
+    categories:[
+      {name:'🔢 Number System',topics:[
+        {id:'number-system', icon:'🔢',name:'Number System',          tags:'HCF, LCM, Divisibility, Primes',   wt:'🔥 Most Asked',done:true, acc:'88%'},
+        {id:'simplification',icon:'🧮',name:'Simplification',         tags:'BODMAS, Fractions, Surds, Indices', wt:'⭐ High Weight',done:true, acc:'92%'},
+      ]},
+      {name:'💰 Commercial Arithmetic',topics:[
+        {id:'si-ci',         icon:'💰',name:'Simple & Compound Interest',tags:'SI, CI formulas, Bank problems', wt:'🔥 Most Asked',done:true, acc:'76%'},
+        {id:'ratio',         icon:'📊',name:'Ratio & Proportion',      tags:'Direct, Inverse, Compound ratio',  wt:'⭐ High Weight',done:true, acc:'92%'},
+        {id:'percentage',    icon:'%', name:'Percentage',              tags:'% change, Population growth, Error',wt:'🔥 Most Asked',done:false,acc:''},
+        {id:'profit-loss',   icon:'📈',name:'Profit & Loss',           tags:'CP, SP, Discount, Marked Price',   wt:'⭐ High Weight',done:false,acc:''},
+        {id:'partnership',   icon:'🤝',name:'Partnership',             tags:'Capital, Time, Profit sharing',    wt:'Medium',       done:false,acc:''},
+      ]},
+      {name:'📊 Average',topics:[
+        {id:'average',       icon:'📉',name:'Average',                 tags:'Simple avg, Weighted avg, Age',    wt:'⭐ High Weight',done:true, acc:'85%'},
+      ]},
+      {name:'⏱ Time & Work',topics:[
+        {id:'time-work',     icon:'⏱',name:'Time & Work',             tags:'Pipes, Cisterns, Efficiency',      wt:'🔥 Most Asked',done:false,acc:''},
+        {id:'work-wages',    icon:'💼',name:'Work & Wages',            tags:'Daily wages, Distribution',        wt:'Medium',       done:false,acc:''},
+        {id:'time-distance', icon:'🚂',name:'Time & Distance',         tags:'Trains, Boats, Relative speed',    wt:'⭐ High Weight',done:true, acc:'88%'},
+      ]},
+      {name:'📅 Clocks, Calendars & Shapes',topics:[
+        {id:'clocks-cal',    icon:'🕐',name:'Clocks & Calendars',      tags:'Clock angles, Odd days, Day/Date', wt:'⭐ High Weight',done:false,acc:''},
+        {id:'mensuration',   icon:'📐',name:'Mensuration',             tags:'Area, Volume, Perimeter of shapes',wt:'⭐ High Weight',done:false,acc:''},
+      ]},
+    ]
+  },
+  paper2:{
+    tag:'📋 PAPER I — Preliminary Exam',
+    title:'Reasoning / Mental Ability',
+    color:'linear-gradient(145deg,#0288D1,#0D47A1)',
+    stats:{done:'55%',q:'880',acc:'78%'},
+    chips:['10 Topics','Verbal & Non-Verbal','Mental Ability'],
+    categories:[
+      {name:'🔠 Verbal Reasoning',topics:[
+        {id:'analogies',      icon:'🔗',name:'Analogies',               tags:'Word, Number, Letter analogies',   wt:'🔥 Most Asked',done:true, acc:'82%'},
+        {id:'similarities',   icon:'👁',name:'Similarities & Differences',tags:'Odd one out, Classification',  wt:'⭐ High Weight',done:true, acc:'79%'},
+        {id:'series',         icon:'🔢',name:'Number & Letter Series',  tags:'Missing term, Wrong term',         wt:'🔥 Most Asked',done:false,acc:''},
+        {id:'coding',         icon:'🔐',name:'Coding & Decoding',       tags:'Letter shift, Symbol codes',       wt:'⭐ High Weight',done:false,acc:''},
+        {id:'blood-rel',      icon:'👨‍👩‍👧',name:'Blood Relations',         tags:'Family tree, Generations',        wt:'Medium',       done:false,acc:''},
+      ]},
+      {name:'🧩 Non-Verbal Reasoning',topics:[
+        {id:'spatial-vis',    icon:'🎯',name:'Spatial Visualisation',   tags:'Rotation, Mirror image, Paper fold',wt:'⭐ High Weight',done:false,acc:''},
+        {id:'spatial-orient', icon:'🧭',name:'Spatial Orientation',     tags:'Direction sense, Map reading',     wt:'⭐ High Weight',done:false,acc:''},
+        {id:'prob-solving',   icon:'🧩',name:'Problem Solving',         tags:'Puzzles, Seating arrangement',     wt:'🔥 Most Asked',done:false,acc:''},
+        {id:'judgment',       icon:'⚖️',name:'Judgment & Decision Making',tags:'Logical conclusions, Syllogisms',wt:'Medium',       done:false,acc:''},
+        {id:'visual-mem',     icon:'👀',name:'Visual Memory',           tags:'Pattern recognition, Sequence',    wt:'Medium',       done:false,acc:''},
+      ]},
+    ]
+  },
+  paper3:{
+    tag:'📋 PAPER II — Preliminary Exam',
+    title:'General Studies (Degree Standard)',
+    color:'linear-gradient(145deg,#1B8C3E,#0D5E2A)',
+    stats:{done:'45%',q:'640',acc:'72%'},
+    chips:['5 Areas · 19 Topics','Degree Standard','100/200 Q'],
+    categories:[
+      {name:'🔬 General Science',topics:[
+        {id:'sci-tech',       icon:'🔬',name:'Contemporary Science & Tech',tags:'Space, AI, Biotech, IT, Energy',wt:'🔥 Most Asked',done:false,acc:''},
+        {id:'environment',    icon:'🌿',name:'Environment & Ecology',    tags:'Climate change, Biodiversity, Pollution',wt:'⭐ High Weight',done:false,acc:''},
+        {id:'everyday-sci',   icon:'💡',name:'Everyday Science',         tags:'Physics, Chemistry in daily life',wt:'Medium',       done:true, acc:'80%'},
+      ]},
+      {name:'📰 Current Events',topics:[
+        {id:'national-events',icon:'🇮🇳',name:'National Current Events', tags:'Politics, Economy, Schemes, Awards',wt:'🔥 Most Asked',done:false,acc:''},
+        {id:'intl-events',    icon:'🌍',name:'International Events',     tags:'UN, World affairs, Treaties, Summits',wt:'⭐ High Weight',done:false,acc:''},
+        {id:'sports-awards',  icon:'🏅',name:'Sports, Awards & Persons', tags:'AP/National sports, Bharat Ratna',  wt:'Medium',       done:false,acc:''},
+      ]},
+      {name:'🏛 History of India',topics:[
+        {id:'ancient-hist',   icon:'🏛',name:'Ancient & Medieval India', tags:'Dynasties, Culture, Art, Religion', wt:'⭐ High Weight',done:true, acc:'75%'},
+        {id:'modern-hist',    icon:'📜',name:'Modern History & Freedom Movement',tags:'1857, Gandhi, INC, Independence',wt:'🔥 Most Asked',done:false,acc:''},
+        {id:'ap-history',     icon:'🗺',name:'Andhra Pradesh History',   tags:'Telugu kingdoms, AP formation, Culture',wt:'⭐ High Weight',done:false,acc:''},
+      ]},
+      {name:'🗺 Geography of India',topics:[
+        {id:'physical-geo',   icon:'⛰',name:'Physical Geography of India',tags:'Mountains, Rivers, Soil, Climate', wt:'⭐ High Weight',done:false,acc:''},
+        {id:'ap-geo',         icon:'🗺',name:'AP Geography',             tags:'Districts, Rivers, Crops, Industries',wt:'🔥 Most Asked',done:false,acc:''},
+        {id:'resources',      icon:'🌾',name:'Natural Resources & Agriculture',tags:'Minerals, Crops, Forests',   wt:'Medium',       done:false,acc:''},
+      ]},
+      {name:'🏛 Indian Polity & Economy',topics:[
+        {id:'constitution',   icon:'⚖️',name:'Indian Constitution',      tags:'Preamble, FR, DPSP, Amendments',   wt:'🔥 Most Asked',done:false,acc:''},
+        {id:'political-sys',  icon:'🏛',name:'Political System',         tags:'Parliament, President, Courts, Elections',wt:'⭐ High Weight',done:false,acc:''},
+        {id:'rural-dev',      icon:'🌾',name:'Rural Development',        tags:'MGNREGA, SHG, Panchayati Raj, PMAY',wt:'⭐ High Weight',done:false,acc:''},
+        {id:'economy',        icon:'📊',name:'Economy & Economic Reforms',tags:'Planning, GDP, Liberalisation, Budget',wt:'Medium',   done:false,acc:''},
+      ]},
+    ]
+  },
+  paper4:{
+    tag:'📋 FINAL EXAM — Paper I',
+    title:'English (Degree Standard)',
+    color:'linear-gradient(145deg,#C2185B,#880E4F)',
+    stats:{done:'30%',q:'320',acc:'65%'},
+    chips:['6 Skill Areas','Degree Standard','Writing Focus'],
+    categories:[
+      {name:'📝 Writing Skills',topics:[
+        {id:'eng-essay',      icon:'📝',name:'Short Essay Writing',      tags:'Structure, Introduction, Body, Conclusion',wt:'⭐ High Weight',done:false,acc:''},
+        {id:'eng-paragraph',  icon:'📄',name:'Paragraph & Report Writing',tags:'Formal report format, Paragraph structure',wt:'⭐ High Weight',done:false,acc:''},
+        {id:'eng-letter',     icon:'✉️',name:'Letter Writing',           tags:'Formal, Informal, Official application',wt:'🔥 Most Asked',done:false,acc:''},
+      ]},
+      {name:'📖 Reading & Translation',topics:[
+        {id:'eng-comprehension',icon:'📖',name:'Comprehension',          tags:'Passage, Inference, Vocabulary',   wt:'🔥 Most Asked',done:false,acc:''},
+        {id:'eng-precis',     icon:'✂️',name:'Précis Writing',           tags:'Summarising, Key points, 1/3 length',wt:'⭐ High Weight',done:false,acc:''},
+        {id:'eng-translation',icon:'🔄',name:'Translation English → Telugu',tags:'Vocabulary, Grammar, Accuracy',wt:'Medium',       done:false,acc:''},
+      ]},
+    ]
+  },
+  paper5:{
+    tag:'📋 FINAL EXAM — Paper II',
+    title:'Telugu (Degree Standard)',
+    color:'linear-gradient(145deg,#00838F,#004D40)',
+    stats:{done:'25%',q:'280',acc:'60%'},
+    chips:['6 Skill Areas','Degree Standard','తెలుగు భాష'],
+    categories:[
+      {name:'📝 వ్రాయడం నైపుణ్యాలు (Writing)',topics:[
+        {id:'tel-essay',      icon:'📝',name:'Short Essay — వ్యాసం',    tags:'పరిచయం, విషయం, ముగింపు',           wt:'⭐ High Weight',done:false,acc:''},
+        {id:'tel-paragraph',  icon:'📄',name:'Paragraph & Report — నివేదిక',tags:'అనుచ్ఛేదం, నివేదిక రాయడం',     wt:'⭐ High Weight',done:false,acc:''},
+        {id:'tel-letter',     icon:'✉️',name:'Letter Writing — లేఖ రచన', tags:'అధికారిక, అనధికారిక లేఖలు',      wt:'🔥 Most Asked',done:false,acc:''},
+      ]},
+      {name:'📖 చదవడం & అనువాదం (Reading)',topics:[
+        {id:'tel-comprehension',icon:'📖',name:'Comprehension — అవగాహన',tags:'గద్యం చదవడం, అర్థం చెప్పడం',      wt:'🔥 Most Asked',done:false,acc:''},
+        {id:'tel-precis',     icon:'✂️',name:'Précis — సారాంశం',         tags:'ముఖ్యాంశాలు, సంక్షిప్తరచన',        wt:'⭐ High Weight',done:false,acc:''},
+        {id:'tel-translation',icon:'🔄',name:'Translation Telugu → English',tags:'Vocabulary, Grammar accuracy',  wt:'Medium',       done:false,acc:''},
+      ]},
+    ]
+  },
+  paper6:{
+    tag:'📋 Physical Efficiency Test',
+    title:'PET — Physical Test',
+    color:'linear-gradient(145deg,#E65100,#BF360C)',
+    stats:{done:'90%',q:'N/A',acc:'N/A'},
+    chips:['All Events Covered','Male & Female Std','Expert Guidance'],
+    categories:[
+      {name:'🏃 Running Events',topics:[
+        {id:'run-100m',       icon:'🏃',name:'100 Metre Sprint',         tags:'Timing standards, Sprint technique', wt:'🔥 Must Clear',done:true, acc:''},
+        {id:'run-1600m',      icon:'🏃',name:'Long Distance — 1600m',    tags:'Endurance, Pacing, Breathing',      wt:'🔥 Must Clear',done:false,acc:''},
+      ]},
+      {name:'🤸 Field Events',topics:[
+        {id:'high-jump',      icon:'🤸',name:'High Jump',                tags:'Fosbury flop, AP standards',        wt:'🔥 Must Clear',done:false,acc:''},
+        {id:'long-jump',      icon:'🦘',name:'Long Jump',                tags:'Approach, Takeoff, Landing',        wt:'🔥 Must Clear',done:false,acc:''},
+        {id:'shot-put',       icon:'⚫',name:'Shot Put',                 tags:'Male/Female weights, Glide technique',wt:'Medium',     done:false,acc:''},
+      ]},
+    ]
+  }
+};
+
+/* ═══════════════════════════════════════════
+   RATIO TOPIC FULL CONTENT
+═══════════════════════════════════════════ */
+const TOPIC_CONTENT = {
+  ratio:{
+    title:'Ratio & Proportion',
+    badge:'⭐ 3–4 Questions Per Exam',
+    chips:['📊 40 Practice Q','📄 12 PYQ','⚡ 3 Shortcut Tricks'],
+    concept:`
+<div class="blk b-story">
+  <div class="blk-lbl">🧠 Story First — Understand Like Never Before</div>
+  <div class="blk-title">What is Ratio?</div>
+  <div class="blk-txt">Imagine sharing a pizza with your friend. You eat <span class="hl">3 slices</span>, friend eats <span class="hl">5 slices</span>.<br><br>Ratio of your share to friend's = <span class="hl">3 : 5</span><br><br>Ratio just <strong>compares two amounts</strong>. For every 3 you take, friend takes 5. That simple!</div>
+</div>
+<div class="blk b-form">
+  <div class="blk-lbl">📐 Core Formulas to Memorise</div>
+  <div class="fbox">Ratio of A to B = A : B = A / B</div>
+  <div class="fbox">Proportion: A : B = C : D → A×D = B×C</div>
+  <div class="fsub">Cross multiplication — memorise this forever!</div>
+</div>
+<div class="blk b-mem">
+  <div class="blk-lbl">🧩 Memory Trick</div>
+  <div class="blk-txt"><strong>"PART ÷ TOTAL × AMOUNT"</strong> — division in 5 seconds!<br><br>₹900 in 2:3:4 → total=9 → 1 part=₹100 → shares: ₹200, ₹300, ₹400</div>
+  <div style="margin-top:12px;background:rgba(109,40,217,0.10);border-radius:12px;padding:12px;font-size:13px;font-weight:800;color:#4C1D95;line-height:1.5">💡 Extremes × Extremes = Means × Means<br>In a:b=c:d → a×d = b×c always!</div>
+</div>
+<div class="blk b-ex">
+  <div class="blk-lbl">✏️ Worked Example 1</div>
+  <div class="q-box">₹1200 divided among A, B, C in ratio 2:3:5. How much does B get?</div>
+  <div class="step-list">
+    <div class="step-row"><div class="step-n">1</div><div class="step-t">Total parts = 2+3+5 = <strong>10</strong></div></div>
+    <div class="step-row"><div class="step-n">2</div><div class="step-t">1 part = 1200 ÷ 10 = <strong>₹120</strong></div></div>
+    <div class="step-row"><div class="step-n">3</div><div class="step-t">B's parts = 3 → 3 × 120 = <strong>₹360</strong></div></div>
+  </div>
+  <div class="ans-box">✅ B gets ₹360</div>
+</div>
+<div class="blk b-ex">
+  <div class="blk-lbl">✏️ Worked Example 2 — Compound Ratio</div>
+  <div class="q-box">If A:B = 3:4 and B:C = 6:7, find A:B:C</div>
+  <div class="step-list">
+    <div class="step-row"><div class="step-n">1</div><div class="step-t">B values are 4 and 6. LCM = <strong>12</strong></div></div>
+    <div class="step-row"><div class="step-n">2</div><div class="step-t">A:B = 3:4 → multiply by 3 → <strong>9:12</strong></div></div>
+    <div class="step-row"><div class="step-n">3</div><div class="step-t">B:C = 6:7 → multiply by 2 → <strong>12:14</strong></div></div>
+    <div class="step-row"><div class="step-n">4</div><div class="step-t">Combined: A:B:C = <strong>9:12:14</strong></div></div>
+  </div>
+  <div class="ans-box">✅ A:B:C = 9 : 12 : 14</div>
+</div>
+<div style="padding-bottom:8px"><button class="btn-p" onclick="switchTab('practice')">✏️ Practice 40 Questions →</button></div>`,
+    pyq:`
+<div class="ya-card">
+  <div class="ya-lbl">📊 Year-wise Frequency in AP SI / Constable Exams</div>
+  <div class="yb-row"><div class="yb-yr">2023</div><div class="yb-tr"><div class="yb-fl" style="width:80%"></div></div><div class="yb-ct">4Q</div></div>
+  <div class="yb-row"><div class="yb-yr">2022</div><div class="yb-tr"><div class="yb-fl" style="width:60%"></div></div><div class="yb-ct">3Q</div></div>
+  <div class="yb-row"><div class="yb-yr">2019</div><div class="yb-tr"><div class="yb-fl" style="width:80%"></div></div><div class="yb-ct">4Q</div></div>
+  <div class="yb-row"><div class="yb-yr">2018</div><div class="yb-tr"><div class="yb-fl" style="width:40%"></div></div><div class="yb-ct">2Q</div></div>
+  <div class="yb-row"><div class="yb-yr">2016</div><div class="yb-tr"><div class="yb-fl" style="width:60%"></div></div><div class="yb-ct">3Q</div></div>
+</div>
+<div class="pyq-yr-b">📄 AP SI Exam 2023</div>
+<div class="pyq-c">
+  <div class="pyq-q">Two numbers in ratio 5:7. Add 4 to each → ratio becomes 3:4. Find the numbers.</div>
+  <div class="pyq-opts" id="pr1">
+    <div class="pyq-opt" onclick="ansP('pr1',this,false,'pe1')"><div class="pyq-opt-l">A</div>15 and 21</div>
+    <div class="pyq-opt" onclick="ansP('pr1',this,true,'pe1')"><div class="pyq-opt-l">B</div>20 and 28</div>
+    <div class="pyq-opt" onclick="ansP('pr1',this,false,'pe1')"><div class="pyq-opt-l">C</div>10 and 14</div>
+    <div class="pyq-opt" onclick="ansP('pr1',this,false,'pe1')"><div class="pyq-opt-l">D</div>25 and 35</div>
+  </div>
+  <div class="pyq-exp" id="pe1"><div class="pyq-exp-l">✅ Explanation</div><div class="pyq-exp-t">Let = 5x, 7x. (5x+4)/(7x+4)=3/4 → 20x+16=21x+12 → x=4. Numbers = <strong>20 and 28</strong>.</div></div>
+</div>
+<div class="pyq-yr-b">📄 AP Constable 2022</div>
+<div class="pyq-c">
+  <div class="pyq-q">₹2100 divided P:Q:R = 2:3:4. By how much does Q's share exceed P's?</div>
+  <div class="pyq-opts" id="pr2">
+    <div class="pyq-opt" onclick="ansP('pr2',this,false,'pe2')"><div class="pyq-opt-l">A</div>₹100</div>
+    <div class="pyq-opt" onclick="ansP('pr2',this,false,'pe2')"><div class="pyq-opt-l">B</div>₹200</div>
+    <div class="pyq-opt" onclick="ansP('pr2',this,true,'pe2')"><div class="pyq-opt-l">C</div>₹233</div>
+    <div class="pyq-opt" onclick="ansP('pr2',this,false,'pe2')"><div class="pyq-opt-l">D</div>₹300</div>
+  </div>
+  <div class="pyq-exp" id="pe2"><div class="pyq-exp-l">✅ Explanation</div><div class="pyq-exp-t">1 part=₹233.3. P=₹466.7, Q=₹700. Q−P = <strong>₹233</strong>.</div></div>
+</div>
+<div class="pyq-yr-b">📄 AP SI Exam 2019</div>
+<div class="pyq-c">
+  <div class="pyq-q">40-litre mixture, milk:water = 3:1. Water to add to make 2:1?</div>
+  <div class="pyq-opts" id="pr3">
+    <div class="pyq-opt" onclick="ansP('pr3',this,true,'pe3')"><div class="pyq-opt-l">A</div>5 litres</div>
+    <div class="pyq-opt" onclick="ansP('pr3',this,false,'pe3')"><div class="pyq-opt-l">B</div>8 litres</div>
+    <div class="pyq-opt" onclick="ansP('pr3',this,false,'pe3')"><div class="pyq-opt-l">C</div>10 litres</div>
+    <div class="pyq-opt" onclick="ansP('pr3',this,false,'pe3')"><div class="pyq-opt-l">D</div>4 litres</div>
+  </div>
+  <div class="pyq-exp" id="pe3"><div class="pyq-exp-l">✅ Explanation</div><div class="pyq-exp-t">Milk=30L, Water=10L. New: Water needed=30/2=15L. Add=15−10=<strong>5L</strong>.</div></div>
+</div>`,
+    practice:`
+<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px"><div style="font-size:17px;font-weight:900;color:var(--t1)">Practice Questions</div><div class="chip c-sf">40 Questions</div></div>
+<div class="pq-c">
+  <div class="pq-tr"><div class="pq-nn">Q 1 / 40</div><div class="chip c-gn">Easy</div></div>
+  <div class="pq-q">Boys:Girls = 4:5. Total students = 900. How many girls?</div>
+  <div class="pq-opts" id="pq1">
+    <div class="pq-opt" onclick="ansPQ('pq1',this,false,'pqe1')"><div class="pq-opt-l">A</div>360</div>
+    <div class="pq-opt" onclick="ansPQ('pq1',this,true,'pqe1')"><div class="pq-opt-l">B</div>500</div>
+    <div class="pq-opt" onclick="ansPQ('pq1',this,false,'pqe1')"><div class="pq-opt-l">C</div>450</div>
+    <div class="pq-opt" onclick="ansPQ('pq1',this,false,'pqe1')"><div class="pq-opt-l">D</div>540</div>
+  </div>
+  <div class="pq-exp" id="pqe1"><div class="pq-exp-l">💡 Explanation</div><div class="pq-exp-t">Parts=9. Girls=5/9×900=<strong>500</strong>. Quick: 900÷9=100 per part. 5×100=500.</div></div>
+</div>
+<div class="pq-c">
+  <div class="pq-tr"><div class="pq-nn">Q 2 / 40</div><div class="chip c-gd">Medium</div></div>
+  <div class="pq-q">A:B = 2:3 and B:C = 4:5. Find A:C.</div>
+  <div class="pq-opts" id="pq2">
+    <div class="pq-opt" onclick="ansPQ('pq2',this,false,'pqe2')"><div class="pq-opt-l">A</div>2:5</div>
+    <div class="pq-opt" onclick="ansPQ('pq2',this,false,'pqe2')"><div class="pq-opt-l">B</div>6:15</div>
+    <div class="pq-opt" onclick="ansPQ('pq2',this,true,'pqe2')"><div class="pq-opt-l">C</div>8:15</div>
+    <div class="pq-opt" onclick="ansPQ('pq2',this,false,'pqe2')"><div class="pq-opt-l">D</div>4:9</div>
+  </div>
+  <div class="pq-exp" id="pqe2"><div class="pq-exp-l">💡 Explanation</div><div class="pq-exp-t">Make B same: A:B=2:3→×4→8:12. B:C=4:5→×3→12:15. So A:C=<strong>8:15</strong>.</div></div>
+</div>
+<div class="pq-c">
+  <div class="pq-tr"><div class="pq-nn">Q 3 / 40</div><div class="chip c-rd">Hard</div></div>
+  <div class="pq-q">Incomes A &amp; B in 3:4. Expenses in 5:7. Each saves ₹200. A's income?</div>
+  <div class="pq-opts" id="pq3">
+    <div class="pq-opt" onclick="ansPQ('pq3',this,false,'pqe3')"><div class="pq-opt-l">A</div>₹1800</div>
+    <div class="pq-opt" onclick="ansPQ('pq3',this,true,'pqe3')"><div class="pq-opt-l">B</div>₹2400</div>
+    <div class="pq-opt" onclick="ansPQ('pq3',this,false,'pqe3')"><div class="pq-opt-l">C</div>₹3000</div>
+    <div class="pq-opt" onclick="ansPQ('pq3',this,false,'pqe3')"><div class="pq-opt-l">D</div>₹1200</div>
+  </div>
+  <div class="pq-exp" id="pqe3"><div class="pq-exp-l">💡 Explanation</div><div class="pq-exp-t">3k−5m=200, 4k−7m=200. Solve: m=200, k=800. A's income=3×800=<strong>₹2400</strong>.</div></div>
+</div>
+<div style="padding-bottom:8px"><button class="btn-p" onclick="startTest('topic')">🎯 Take Full Mock Test →</button></div>`,
+    tips:`
+<div class="blk b-trick">
+  <div class="blk-lbl">⚡ Trick 1 — Division in 5 Seconds</div>
+  <div class="blk-txt"><strong>Share = (part ÷ total parts) × Amount</strong></div>
+  <div style="margin-top:12px;background:#fff;border-radius:12px;padding:12px;font-size:13px;font-weight:700;color:var(--t2)">₹900 in 2:3:4 → parts=9 → ₹200, ₹300, ₹400. In 5 seconds flat!</div>
+</div>
+<div class="blk b-trick">
+  <div class="blk-lbl">⚡ Trick 2 — Find Missing Value</div>
+  <div class="blk-txt">If 2:3 = x:15, then <strong>x = (2×15)÷3 = 10</strong></div>
+  <div style="margin-top:12px;background:#fff;border-radius:12px;padding:12px;font-size:13px;font-weight:700;color:var(--t2)">Exam: 4:7 = ?:28 → (4×28)/7 = <strong>16</strong>. 3 seconds!</div>
+</div>
+<div class="blk b-trick">
+  <div class="blk-lbl">⚡ Trick 3 — Compound Ratio</div>
+  <div class="blk-txt">Compound of a:b and c:d = <strong>(a×c) : (b×d)</strong></div>
+  <div style="margin-top:12px;background:#fff;border-radius:12px;padding:12px;font-size:13px;font-weight:700;color:var(--t2)">2:3 compound 4:5 = 8:15. Multiply across — done!</div>
+</div>
+<div class="blk b-alert">
+  <div class="blk-lbl">🎯 AP Exam Pattern — Ratio Questions</div>
+  <div class="blk-txt">🔴 <strong>Direct Division</strong> — 60% of questions<br>🟡 <strong>Find original numbers</strong> — 25%<br>🟢 <strong>Compound/Combined ratio</strong> — 15%</div>
+  <div style="margin-top:12px;background:rgba(27,140,62,0.12);border-radius:12px;padding:12px;font-size:13px;font-weight:800;color:var(--green)">💡 Master type 1 first — guarantees 2–3 marks!</div>
+</div>
+<div class="blk b-form">
+  <div class="blk-lbl">🔑 Quick Recall Card — Screenshot Before Exam!</div>
+  <div class="fbox">Ratio: a:b = a/b</div>
+  <div class="fbox">Proportion: ad = bc</div>
+  <div class="fbox">Share = (part/total) × Amount</div>
+  <div class="fbox">Compound = (a×c):(b×d)</div>
+  <div class="fsub">📸 Screenshot and save this card!</div>
+</div>
+<div style="padding-bottom:8px"><button class="btn-p" onclick="startTest('topic')">🎯 Take Mock Test →</button></div>`
+  }
+};
+
+/* ═══════════════════════════════════════════
+   TEST QUESTIONS (10 Ratio & Proportion Q)
+═══════════════════════════════════════════ */
+const TQ = [
+  {q:"Boys:Girls = 5:3 in a school. 120 boys. How many girls?",         opts:["72","96","80","64"],          ans:0,diff:"Easy"},
+  {q:"₹4500 split A:B = 5:4. B's share?",                              opts:["₹1800","₹2000","₹2500","₹2200"],ans:1,diff:"Easy"},
+  {q:"3:x = 12:20. Find x.",                                            opts:["4","5","6","8"],              ans:1,diff:"Medium"},
+  {q:"A:B=3:5, B:C=2:3. Find A:B:C.",                                  opts:["6:10:15","3:5:6","6:10:9","3:5:10"],ans:0,diff:"Medium"},
+  {q:"Two numbers ratio 7:8. LCM=224. Sum of numbers?",                 opts:["60","120","30","45"],         ans:1,diff:"Hard"},
+  {q:"₹750 in ratio 2:3:5. Difference between A and C?",               opts:["₹150","₹225","₹200","₹175"], ans:1,diff:"Medium"},
+  {q:"A:B=4:7, B:C=5:6. Find A:C.",                                    opts:["10:21","20:42","4:6","8:21"], ans:0,diff:"Medium"},
+  {q:"40% of x = 60% of y. x:y = ?",                                   opts:["2:3","3:2","4:6","5:3"],     ans:1,diff:"Easy"},
+  {q:"Ratio 3:4. Add 6 to both → 4:5. Smaller number?",                opts:["12","18","24","9"],           ans:1,diff:"Hard"},
+  {q:"Sum divided 4:5:6. Middle share = ₹500. Total?",                  opts:["₹1200","₹1500","₹1800","₹750"],ans:1,diff:"Medium"},
+];
+
+/* ═══════════════════════════════════════════
+   STATE
+═══════════════════════════════════════════ */
+let currentPaperId='paper1';
+let cQ=0, tScore=0, tAns=[], tLeft=900, tSel=null, tInt=null;
+
+/* ═══════════════════════════════════════════
+   NAVIGATION
+═══════════════════════════════════════════ */
+function nav(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+  const map={
+    's-home':'bn-home','s-papers':'bn-papers','s-topics':'bn-papers',
+    's-concept':'bn-papers','s-test':'bn-tests','s-tests':'bn-tests','s-profile':'bn-profile'
+  };
+  if(map[id]) setNav(map[id]);
+  if(id==='s-test') initTest();
+}
+function navTab(sid,bid){nav(sid);setNav(bid);}
+function setNav(id){
+  document.querySelectorAll('.bn').forEach(b=>b.classList.remove('active'));
+  const el=document.getElementById(id); if(el) el.classList.add('active');
+}
+
+/* ═══════════════════════════════════════════
+   SHOW PAPER → TOPIC LIST
+═══════════════════════════════════════════ */
+function showPaper(pid){
+  currentPaperId=pid;
+  const p=PAPERS[pid];
+  document.getElementById('topics-hero').style.background=p.color;
+  document.getElementById('topics-tag').textContent=p.tag;
+  document.getElementById('topics-title').textContent=p.title;
+  document.getElementById('topics-chips').innerHTML=p.chips.map(c=>`<div class="pgc">${c}</div>`).join('');
+  document.getElementById('ov-done').textContent=p.stats.done;
+  document.getElementById('ov-q').textContent=p.stats.q;
+  document.getElementById('ov-acc').textContent=p.stats.acc;
+
+  let html='';
+  p.categories.forEach(cat=>{
+    html+=`<div class="tc-lbl">${cat.name}</div>`;
+    cat.topics.forEach(t=>{
+      const cls=t.done?'done':'go';
+      const badge=t.done?`<div class="chip c-gn">✓ Done</div>`:`<div class="chip c-sf">▶ Start</div>`;
+      const acc=t.done?`<div class="tc-acc">${t.acc}</div>`:'';
+      html+=`<div class="tc ${cls}" onclick="showTopic('${t.id}','${pid}')">
+        <div class="tc-ico">${t.icon}</div>
+        <div class="tc-inf">
+          <div class="tc-nm">${t.name}</div>
+          <div class="tc-mt"><span>${t.tags}</span><span>${t.wt}</span></div>
+        </div>
+        <div class="tc-rt">${badge}${acc}</div>
+      </div>`;
+    });
+  });
+  document.getElementById('topics-list').innerHTML=html;
+  nav('s-topics');
+}
+
+/* ═══════════════════════════════════════════
+   SHOW TOPIC → CONCEPT SCREEN
+═══════════════════════════════════════════ */
+function showTopic(tid, paperId){
+  const content=TOPIC_CONTENT[tid];
+  if(!content){ loadGenericTopic(tid,paperId); return; }
+  document.getElementById('con-title').textContent=content.title;
+  document.getElementById('con-badge').textContent=content.badge;
+  document.getElementById('con-chips').innerHTML=content.chips.map(c=>`<div class="ch-chip">${c}</div>`).join('');
+  document.getElementById('pane-concept').innerHTML=content.concept;
+  document.getElementById('pane-pyq').innerHTML=content.pyq;
+  document.getElementById('pane-practice').innerHTML=content.practice;
+  document.getElementById('pane-tips').innerHTML=content.tips;
+  switchTab('concept');
+  nav('s-concept');
+}
+
+function loadGenericTopic(tid, paperId){
+  let info=null;
+  const p=PAPERS[paperId];
+  if(p) p.categories.forEach(c=>c.topics.forEach(t=>{ if(t.id===tid) info=t; }));
+  const nm=info?info.name:'Topic';
+  document.getElementById('con-title').textContent=nm;
+  document.getElementById('con-badge').textContent='📋 Official Syllabus Topic';
+  document.getElementById('con-chips').innerHTML='<div class="ch-chip">📖 Concept</div><div class="ch-chip">✏️ Practice</div><div class="ch-chip">⚡ Tips</div>';
+  const coming=`
+<div class="blk b-alert">
+  <div class="blk-lbl">✅ Syllabus Topic Confirmed</div>
+  <div class="blk-title">${nm}</div>
+  <div class="blk-txt">This topic is part of the official SLPRB syllabus. Full concept explanation, worked examples, PYQ analysis and practice questions are being prepared by expert faculty.<br><br>📅 <strong>Will be live soon!</strong></div>
+</div>
+<div class="blk b-coming">
+  <div class="blk-lbl">📋 What Will Be Covered</div>
+  <div class="blk-txt">
+    ✅ Story-based concept explanation<br>
+    ✅ Core formulas with memory tricks<br>
+    ✅ 5+ step-by-step worked examples<br>
+    ✅ Exam shortcuts &amp; tricks<br>
+    ✅ 40 graded practice questions<br>
+    ✅ 10+ Previous Year Questions with analysis<br>
+    ✅ Year-wise frequency chart
+  </div>
+</div>
+<div style="padding-bottom:8px"><button class="btn-p" onclick="nav('s-topics')">← Back to Topics</button></div>`;
+  document.getElementById('pane-concept').innerHTML=coming;
+  document.getElementById('pane-pyq').innerHTML=`<div class="blk b-coming"><div class="blk-lbl">📄 PYQ Analysis — Coming Soon</div><div class="blk-txt">Previous Year Questions for <strong>${nm}</strong> from all AP SI/Constable exams (2016–2023) will be available soon.</div></div>`;
+  document.getElementById('pane-practice').innerHTML=`<div class="blk b-coming"><div class="blk-lbl">✏️ Practice Questions — Coming Soon</div><div class="blk-txt">40 graded practice questions (Easy → Medium → Hard) for <strong>${nm}</strong> will be live soon.</div></div>`;
+  document.getElementById('pane-tips').innerHTML=`<div class="blk b-coming"><div class="blk-lbl">⚡ Tips & Tricks — Coming Soon</div><div class="blk-txt">Exam shortcuts and memory tricks for <strong>${nm}</strong> are being prepared.</div></div>`;
+  switchTab('concept');
+  nav('s-concept');
+}
+
+/* ═══════════════════════════════════════════
+   TAB SWITCHING
+═══════════════════════════════════════════ */
+function switchTab(name){
+  ['concept','pyq','practice','tips'].forEach(t=>{
+    document.getElementById('tab-'+t).classList.remove('active');
+    document.getElementById('pane-'+t).classList.remove('active');
+  });
+  document.getElementById('tab-'+name).classList.add('active');
+  document.getElementById('pane-'+name).classList.add('active');
+  const sb=document.querySelector('#s-concept .sb');
+  if(sb) sb.scrollTop=0;
+}
+
+/* ═══════════════════════════════════════════
+   PYQ & PRACTICE ANSWER HANDLERS
+═══════════════════════════════════════════ */
+function ansP(grpId, el, correct, expId){
+  const g=document.getElementById(grpId);
+  if(!g||g.dataset.done) return;
+  g.dataset.done='1';
+  g.querySelectorAll('.pyq-opt').forEach(o=>o.style.pointerEvents='none');
+  el.classList.add(correct?'correct':'wrong');
+  const exp=document.getElementById(expId);
+  if(exp) exp.style.display='block';
+}
+function ansPQ(grpId, el, correct, expId){
+  const g=document.getElementById(grpId);
+  if(!g||g.dataset.done) return;
+  g.dataset.done='1';
+  g.querySelectorAll('.pq-opt').forEach(o=>o.style.pointerEvents='none');
+  el.classList.add(correct?'ok':'bad');
+  const exp=document.getElementById(expId);
+  if(exp) exp.style.display='block';
+}
+
+/* ═══════════════════════════════════════════
+   TEST ENGINE
+═══════════════════════════════════════════ */
+function startTest(type){
+  const names={topic:'Topic Mock Test',grand:'Grand Test',prev:'Previous Year Paper',daily:'Daily Quiz'};
+  document.getElementById('t-type').textContent='📝 '+names[type];
+  nav('s-test');
+}
+
+function initTest(){
+  cQ=0; tScore=0; tAns=new Array(10).fill(null); tLeft=900; tSel=null;
+  document.getElementById('t-result').style.display='none';
+  document.getElementById('t-body').style.display='block';
+  document.getElementById('t-sc').textContent='0';
+  const tv=document.getElementById('t-timer');
+  if(tv){ tv.textContent='15:00'; tv.parentElement.style.background='linear-gradient(135deg,var(--red),#B71C1C)'; }
+  buildDots(); renderQ();
+  if(tInt) clearInterval(tInt);
+  tInt=setInterval(tickTimer,1000);
+}
+
+function buildDots(){
+  const s=document.getElementById('t-dots'); if(!s) return;
+  s.innerHTML='';
+  for(let i=0;i<10;i++){
+    const d=document.createElement('div');
+    d.className='qdot'+(i===0?' current':'');
+    d.id='qd'+i; s.appendChild(d);
+  }
+}
+
+function renderQ(){
+  const q=TQ[cQ];
+  const qn=document.getElementById('t-qn'); if(qn) qn.textContent=cQ+1;
+  const dc=q.diff==='Easy'?'var(--green)':q.diff==='Medium'?'#8B6200':'var(--red)';
+  const opts=q.opts.map((o,i)=>`
+    <div class="t-opt" id="to${i}" onclick="selOpt(${i})">
+      <div class="opt-c">${['A','B','C','D'][i]}</div>${o}
+    </div>`).join('');
+  const tb=document.getElementById('t-body'); if(!tb) return;
+  tb.innerHTML=`
+    <div class="q-mr">
+      <div class="q-nl">Question ${cQ+1} of 10</div>
+      <span style="font-size:12px;font-weight:800;color:${dc};background:rgba(0,0,0,0.06);padding:3px 10px;border-radius:8px">${q.diff}</span>
+    </div>
+    <div class="q-txt">${q.q}</div>
+    <div class="t-opts">${opts}</div>
+    <div class="t-nav">
+      <button class="btn-skip" onclick="skipQ()">Skip</button>
+      <button class="btn-nxt" onclick="nextQ()">Next ›</button>
+    </div>`;
+  tSel=null;
+}
+
+function selOpt(i){
+  document.querySelectorAll('.t-opt').forEach(o=>o.classList.remove('sel'));
+  const el=document.getElementById('to'+i); if(el) el.classList.add('sel');
+  tSel=i;
+}
+
+function nextQ(){
+  if(tSel===null){skipQ();return;}
+  const q=TQ[cQ]; const ok=tSel===q.ans;
+  document.querySelectorAll('.t-opt').forEach((o,i)=>{
+    o.style.pointerEvents='none';
+    if(i===q.ans) o.classList.add('rok');
+    if(i===tSel&&!ok) o.classList.add('rbd');
+  });
+  tAns[cQ]=ok?'correct':'wrong';
+  if(ok){ tScore++; const sc=document.getElementById('t-sc'); if(sc) sc.textContent=tScore; }
+  const dot=document.getElementById('qd'+cQ); if(dot) dot.className='qdot answered';
+  tSel=null;
+  setTimeout(()=>{
+    cQ++;
+    if(cQ>=10){ showResult(); return; }
+    const nd=document.getElementById('qd'+cQ); if(nd) nd.className='qdot current';
+    renderQ();
+  },750);
+}
+
+function skipQ(){
+  tAns[cQ]='skipped';
+  const dot=document.getElementById('qd'+cQ); if(dot) dot.className='qdot skipped';
+  tSel=null; cQ++;
+  if(cQ>=10){ showResult(); return; }
+  const nd=document.getElementById('qd'+cQ); if(nd) nd.className='qdot current';
+  renderQ();
+}
+
+function showResult(){
+  clearInterval(tInt);
+  const tb=document.getElementById('t-body'); if(tb) tb.style.display='none';
+  const wrong=tAns.filter(a=>a==='wrong').length;
+  const skip=tAns.filter(a=>a==='skipped').length;
+  const pct=Math.round((tScore/10)*100);
+  document.getElementById('r-pct').textContent=pct+'%';
+  document.getElementById('r-cor').textContent=tScore;
+  document.getElementById('r-wrg').textContent=wrong;
+  document.getElementById('r-skp').textContent=skip;
+  document.getElementById('r-title').textContent=pct>=80?'Excellent! 🏆':pct>=60?'Good Job! 👍':'Keep Practicing 💪';
+  document.getElementById('r-sub').textContent=pct>=80?'You are exam-ready on this topic!':pct>=60?'Review the tricks once more':'Revisit the concept section';
+  // Dynamic difficulty bars
+  const easyI=[0,1,7], medI=[2,3,5,6,9], hardI=[4,8];
+  function pF(arr){
+    const cor=arr.filter(i=>tAns[i]==='correct').length;
+    const att=arr.filter(i=>tAns[i]!==null).length;
+    return att===0?0:Math.round((cor/att)*100);
+  }
+  const ep=pF(easyI),mp=pF(medI),hp=pF(hardI);
+  document.getElementById('rb-e').style.width=ep+'%';
+  document.getElementById('rb-m').style.width=mp+'%';
+  document.getElementById('rb-h').style.width=hp+'%';
+  document.getElementById('rp-e').textContent=ep+'%';
+  document.getElementById('rp-m').textContent=mp+'%';
+  document.getElementById('rp-h').textContent=hp+'%';
+  document.getElementById('t-result').style.display='block';
+  const sb=document.querySelector('#s-test .sb'); if(sb) sb.scrollTop=0;
+}
+
+function restartTest(){ initTest(); }
+
+function tickTimer(){
+  tLeft--;
+  if(tLeft<=0){ showResult(); return; }
+  const m=Math.floor(tLeft/60), s=tLeft%60;
+  const tv=document.getElementById('t-timer');
+  if(tv) tv.textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+  if(tLeft<=120&&tv) tv.parentElement.style.background='linear-gradient(135deg,#B71C1C,#7F0000)';
+}
+
+/* ═══════════════════════════════════════════
+   COUNTDOWN TO EXAM
+═══════════════════════════════════════════ */
+const examTarget=new Date('2025-09-15T00:00:00');
+function tickCD(){
+  const diff=examTarget-new Date();
+  if(diff<=0) return;
+  const dd=document.getElementById('cd-d');
+  const dh=document.getElementById('cd-h');
+  const dm=document.getElementById('cd-m');
+  if(dd) dd.textContent=String(Math.floor(diff/86400000)).padStart(2,'0');
+  if(dh) dh.textContent=String(Math.floor((diff%86400000)/3600000)).padStart(2,'0');
+  if(dm) dm.textContent=String(Math.floor((diff%3600000)/60000)).padStart(2,'0');
+}
+tickCD();
+setInterval(tickCD,30000);
+</script>
+</body>
+</html>
